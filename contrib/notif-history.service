@@ -1,0 +1,16 @@
+[Unit]
+Description=Notification history for missed notifications (Hokum companion)
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
+ExecStart=%h/.local/bin/notif-history service
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,17 @@
+[package]
+name = "notif-history"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Session notification history companion for Hokum, drawn with Rune"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune.git", rev = "49acd141a7839c30f9fed5b18499547b71c70887" }
+rune-theme-opencode = { git = "https://github.com/anomalyco/rune.git", rev = "49acd141a7839c30f9fed5b18499547b71c70887" }
+zbus = "5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+
+[profile.release]
+codegen-units = 16
